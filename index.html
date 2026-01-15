@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="تطبيق ويب لتنظيم مهام الطلاب وتتبع عاداتهم">
+        <title>صديق الدراسة  - Study Buddy</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <!-- App Shell - Header & Navigation -->
+        <header>
+            <div class="container">
+                <div class="logo">
+                    <h1>📚 صديق الدراسة</h1>
+                </div>
+                <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <nav id="mainNav">
+                    <a href="#dashboard" class="nav-link active">لوحة التحكم</a>
+                    <a href="#tasks" class="nav-link">المهام</a>
+                    <a href="#habits" class="nav-link">العادات</a>
+                    <a href="#resources" class="nav-link">الموارد</a>
+                    <a href="#settings" class="nav-link">الإعدادات</a>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- Dashboard  -->
+            <section id="dashboard" class="section active">
+                <div class="container">
+                    <h2>📊 لوحة التحكم</h2>
+                    
+                    <!-- Summary Cards -->
+                    <div class="summary-cards">
+                        <div class="card card-primary">
+                            <div class="card-icon">⏰</div>
+                            <h3>المهام القريبة</h3>
+                            <p class="card-value" id="dueSoonCount">0</p>
+                            <p class="card-label">مهمة خلال يومين</p>
+                        </div>
+                        <div class="card card-success">
+                            <div class="card-icon">✅</div>
+                            <h3>المهام المكتملة</h3>
+                            <p class="card-value" id="completedCount">0</p>
+                            <p class="card-label">من إجمالي المهام</p>
+                        </div>
+                        <div class="card card-warning">
+                            <div class="card-icon">🔥</div>
+                            <h3>تقدم العادات</h3>
+                            <p class="card-value" id="habitStreak">0/0</p>
+                            <p class="card-label">هدف محقق</p>
+                        </div>
+                    </div>
+
+                    <!-- Progress Section -->
+                    <div class="progress-section">
+                        <h3>📈 نسبة إنجاز المهام</h3>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill" style="width: 0%">
+                                    <span class="progress-label" id="progressLabel">0%</span>
+                                </div>
+                            </div>
+                            <p class="progress-text" id="progressText">لم تكمل أي مهمة بعد</p>
+                        </div>
+                    </div>
+
+                    <!-- Today Section -->
+                    <div class="today-section">
+                        <h3>📅 مهام اليوم والأيام القريبة</h3>
+                        <div id="todayTasks">
+                            <p class="empty-state">🎉 لا توجد مهام قريبة! وقت للراحة</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Add Form -->
+                    <div class="quick-add">
+                        <h3>⚡ إضافة مهمة سريعة</h3>
+                        <form id="quickAddForm">
+                            <input type="text" id="quickTitle" placeholder="عنوان المهمة" required>
+                            <input type="date" id="quickDate" required>
+                            <button type="submit">➕ إضافة</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tasks  -->
+            <section id="tasks" class="section">
+                <div class="container">
+                    <h2>📝 إدارة المهام</h2>
+                    
+                    <!-- Task Form Card -->
+                    <div class="task-form-card">
+                        <h3 id="formTitle">➕ إضافة مهمة جديدة</h3>
+                        <form id="taskForm">
+                            <div class="form-group">
+                                <label for="taskTitle">العنوان <span class="required">*</span></label>
+                                <input type="text" id="taskTitle" placeholder="أدخل عنوان المهمة" required>
+                                <span class="error-message" id="titleError"></span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="taskDescription">الوصف (اختياري)</label>
+                                <textarea id="taskDescription" rows="3" placeholder="أضف وصفاً للمهمة..."></textarea>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="taskDueDate">تاريخ الاستحقاق <span class="required">*</span></label>
+                                    <input type="date" id="taskDueDate" required>
+                                    <span class="error-message" id="dateError"></span>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="taskPriority">الأولوية</label>
+                                    <select id="taskPriority">
+                                        <option value="low">🟢 منخفضة</option>
+                                        <option value="medium" selected>🟡 متوسطة</option>
+                                        <option value="high">🔴 عالية</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="taskCategory">الفئة (اختياري)</label>
+                                <input type="text" id="taskCategory" placeholder="مثال: دراسة، مشروع، امتحان">
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" id="taskSubmitBtn" class="btn-primary">💾 إضافة مهمة</button>
+                                <button type="button" id="taskCancelBtn" class="btn-secondary" style="display: none;">✖️ إلغاء</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tasks Controls -->
+                    <div class="tasks-controls">
+                        <div class="filter-group">
+                            <label>🔍 تصفية:</label>
+                            <button class="filter-btn active" data-filter="all">الكل</button>
+                            <button class="filter-btn" data-filter="active">نشطة</button>
+                            <button class="filter-btn" data-filter="completed">مكتملة</button>
+                        </div>
+                        
+                        <div class="sort-group">
+                            <label for="taskSort">📊 ترتيب:</label>
+                            <select id="taskSort">
+                                <option value="dueDate">حسب التاريخ</option>
+                                <option value="priority">حسب الأولوية</option>
+                                <option value="category">حسب الفئة</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Tasks List -->
+                    <div id="tasksList" class="tasks-list">
+                        <div class="empty-state-large">
+                            <div class="empty-icon">📋</div>
+                            <h3>لا توجد مهام بعد</h3>
+                            <p>ابدأ بإضافة مهمتك الأولى من النموذج أعلاه!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Habits  -->
+            <section id="habits" class="section">
+                <div class="container">
+                    <h2>🎯 العادات الأسبوعية</h2>
+                    
+                    <!-- Habit Form Card -->
+                    <div class="habit-form-card">
+                        <h3>➕ إضافة عادة جديدة</h3>
+                        <form id="habitForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="habitName">اسم العادة <span class="required">*</span></label>
+                                    <input type="text" id="habitName" placeholder="مثال: قراءة يومية" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="habitGoal">الهدف الأسبوعي (عدد الأيام) <span class="required">*</span></label>
+                                    <input type="number" id="habitGoal" min="1" max="7" value="7" required>
+                                    <small>من 1 إلى 7 أيام في الأسبوع</small>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">💾 إضافة عادة</button>
+                        </form>
+                    </div>
+
+                    <!-- Weekly Summary -->
+                    <div class="weekly-summary">
+                        <div class="summary-content">
+                            <div class="summary-icon">📊</div>
+                            <div>
+                                <h3>ملخص الأسبوع الحالي</h3>
+                                <p id="weeklySummary" class="summary-value">0 من 0 أهداف محققة</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Habits List -->
+                    <div id="habitsList" class="habits-list">
+                        <div class="empty-state-large">
+                            <div class="empty-icon">🎯</div>
+                            <h3>لا توجد عادات بعد</h3>
+                            <p>ابدأ ببناء عاداتك الإيجابية الآن!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resources  -->
+            <section id="resources" class="section">
+                <div class="container">
+                    <h2>📚 الموارد التعليمية</h2>
+                    
+                    <!-- Resources Controls -->
+                    <div class="resources-controls">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="resourceSearch" placeholder="ابحث في الموارد التعليمية...">
+                        </div>
+                        
+                        <div class="filter-row">
+                            <div class="category-filter">
+                                <label for="resourceCategoryFilter">🏷️ الفئة:</label>
+                                <select id="resourceCategoryFilter">
+                                    <option value="all">جميع الفئات</option>
+                                </select>
+                            </div>
+                            
+                            <button id="showFavoritesBtn" class="favorites-toggle">
+                                <span class="star-icon">⭐</span>
+                                المفضلة فقط
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Loading State -->
+                    <div id="resourcesLoading" class="loading-state">
+                        <div class="spinner"></div>
+                        <p>جاري تحميل الموارد التعليمية...</p>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="resourcesError" class="error-state" style="display: none;">
+                        <div class="error-icon">⚠️</div>
+                        <h3>حدث خطأ في تحميل الموارد</h3>
+                        <p>تأكد من وجود ملف resources.json في نفس المجلد</p>
+                        <button id="retryLoadResources" class="btn-primary">🔄 إعادة المحاولة</button>
+                    </div>
+
+                    <!-- Resources List -->
+                    <div id="resourcesList" class="resources-list" style="display: none;">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings  -->
+            <section id="settings" class="section">
+                <div class="container">
+                    <h2>⚙️ الإعدادات</h2>
+                    
+                    <!-- Theme Settings -->
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3>🎨 المظهر</h3>
+                            <p>اختر الوضع المناسب لك</p>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <strong>الوضع الداكن</strong>
+                                <small>راحة أكبر للعينين في الإضاءة المنخفضة</small>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="themeToggle">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Data Management -->
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h3>💾 إدارة البيانات</h3>
+                            <p>احذف جميع بياناتك المحفوظة</p>
+                        </div>
+                        <button id="resetDataBtn" class="btn-danger">
+                            🗑️ إعادة تعيين جميع البيانات
+                        </button>
+                        <p class="warning-text">⚠️ تحذير: سيتم حذف جميع المهام والعادات والإعدادات بشكل نهائي</p>
+                    </div>
+
+                    <!-- About Section -->
+                    <div class="about-card">
+                        <div class="about-header">
+                            <div class="about-icon">ℹ️</div>
+                            <h3>حول التطبيق</h3>
+                        </div>
+                        
+                        <div class="about-content">
+                            <div class="about-item">
+                                <strong>📱 اسم التطبيق:</strong>
+                                <p>صديق الدراسة - Study Buddy</p>
+                            </div>
+                                             
+                            <div class="about-item">
+                                <strong>✨ الميزات الرئيسية:</strong>
+                                <ul>
+                                    <li>إدارة المهام الدراسية مع التصفية والترتيب</li>
+                                    <li>تتبع العادات الأسبوعية (7 أيام)</li>
+                                    <li>مكتبة الموارد التعليمية مع نظام المفضلة</li>
+                                    <li>لوحة تحكم شاملة لعرض التقدم</li>
+                                    <li>تصميم متجاوب يعمل على جميع الأجهزة</li>
+                                    <li>دعم الوضع الداكن والفاتح</li>
+                                </ul>
+                            </div>
+                        
+                            <div class="about-item">
+                                <strong>👨‍💻 تم التطوير بواسطة:</strong>
+                                <p>[Bara.A.Awwad]</p>
+                            </div>
+                            
+                            <div class="about-item">
+                                <strong>📅 الإصدار:</strong>
+                                <p>1.0.0 - 2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <p>&copy; 2026 صديق الدراسة. جميع الحقوق محفوظة.</p>
+                <p class="footer-subtitle">تطبيق ويب تعليمي لمساعدة الطلاب على انجازالمهام 🎓</p>
+            </div>
+        </footer>
+
+        <script src="app.js"></script>
+    </body>
+</html>

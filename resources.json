@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "title": "دورة تطوير الويب الكاملة",
+    "category": "برمجة",
+    "link": "https://www.freecodecamp.org",
+    "description": "دورة شاملة ومجانية لتعلم تطوير الويب من الصفر حتى الاحتراف مع شهادة معتمدة"
+  },
+  {
+    "id": 2,
+    "title": "أساسيات JavaScript الحديثة",
+    "category": "برمجة",
+    "link": "https://javascript.info",
+    "description": "دليل شامل ومفصل لتعلم لغة JavaScript من البداية مع أمثلة تفاعلية"
+  },
+  {
+    "id": 3,
+    "title": "أكاديمية خان - الرياضيات",
+    "category": "رياضيات",
+    "link": "https://www.khanacademy.org",
+    "description": "دروس تفاعلية مجانية في الرياضيات لجميع المستويات من الابتدائي حتى الجامعي"
+  },
+  {
+    "id": 4,
+    "title": "تعلم Python للمبتدئين",
+    "category": "برمجة",
+    "link": "https://www.learnpython.org",
+    "description": "تعلم البرمجة بلغة Python خطوة بخطوة مع تمارين تطبيقية ومشاريع عملية"
+  },
+  {
+    "id": 5,
+    "title": "أساسيات علوم الحاسوب - CS50",
+    "category": "علوم الحاسوب",
+    "link": "https://cs50.harvard.edu",
+    "description": "دورة جامعة هارفارد الشهيرة في علوم الحاسوب والبرمجة مع محاضرات عالية الجودة"
+  },
+  {
+    "id": 6,
+    "title": "تصميم واجهات المستخدم UX/UI",
+    "category": "تصميم",
+    "link": "https://www.uxdesign.cc",
+    "description": "مصادر ودروس شاملة لتعلم تصميم تجربة المستخدم والواجهات الحديثة"
+  },
+  {
+    "id": 7,
+    "title": "مكتبة React الرسمية",
+    "category": "برمجة",
+    "link": "https://react.dev",
+    "description": "تعلم React من الوثائق الرسمية مع أمثلة تفاعلية ودروس متقدمة"
+  },
+  {
+    "id": 8,
+    "title": "محاكاة الفيزياء التفاعلية",
+    "category": "علوم",
+    "link": "https://phet.colorado.edu",
+    "description": "محاكاات تفاعلية مجانية لفهم مفاهيم الفيزياء والكيمياء والرياضيات"
+  },
+  {
+    "id": 9,
+    "title": "دليل قواعد البيانات SQL",
+    "category": "علوم الحاسوب",
+    "link": "https://www.w3schools.com/sql",
+    "description": "تعلم SQL وإدارة قواعد البيانات مع أمثلة تفاعلية يمكن تجربتها مباشرة"
+  },
+  {
+    "id": 10,
+    "title": "الكيمياء العضوية المبسطة",
+    "category": "علوم",
+    "link": "https://www.khanacademy.org/science/organic-chemistry",
+    "description": "دروس وشروحات مبسطة للكيمياء العضوية مع رسوم توضيحية وفيديوهات"
+  },
+  {
+    "id": 11,
+    "title": "تعلم Git و GitHub",
+    "category": "برمجة",
+    "link": "https://learngitbranching.js.org",
+    "description": "دروس تفاعلية لتعلم التحكم بالإصدارات Git ومشاركة الأكواد عبر GitHub"
+  },
+  {
+    "id": 12,
+    "title": "الخوارزميات وهياكل البيانات",
+    "category": "علوم الحاسوب",
+    "link": "https://www.geeksforgeeks.org",
+    "description": "مرجع شامل للخوارزميات وهياكل البيانات مع شروحات وأمثلة برمجية"
+  },
+  {
+    "id": 13,
+    "title": "دليل التصوير الفوتوغرافي",
+    "category": "فنون",
+    "link": "https://www.digital-photography-school.com",
+    "description": "دروس ونصائح احترافية في التصوير الفوتوغرافي للمبتدئين والمحترفين"
+  },
+  {
+    "id": 14,
+    "title": "الكتابة الأكاديمية والبحثية",
+    "category": "لغة",
+    "link": "https://owl.purdue.edu",
+    "description": "دليل شامل للكتابة الأكاديمية والبحثية مع قواعد التوثيق والاقتباس"
+  },
+  {
+    "id": 15,
+    "title": "التعلم الآلي والذكاء الاصطناعي",
+    "category": "ذكاء اصطناعي",
+    "link": "https://www.kaggle.com/learn",
+    "description": "دورات تفاعلية مجانية في التعلم الآلي وعلم البيانات مع مسابقات عملية"
+  },
+  {
+    "id": 16,
+    "title": "مبادئ الاقتصاد الجزئي والكلي",
+    "category": "اقتصاد",
+    "link": "https://www.khanacademy.org/economics-finance-domain",
+    "description": "دروس شاملة في الاقتصاد والمالية مع أمثلة واقعية وتطبيقات عملية"
+  },
+  {
+    "id": 17,
+    "title": "موسوعة التاريخ العالمي",
+    "category": "تاريخ",
+    "link": "https://www.worldhistory.org",
+    "description": "موسوعة تاريخية شاملة للحضارات القديمة والحديثة مع صور ومقالات موثقة"
+  },
+  {
+    "id": 18,
+    "title": "أساسيات الأمن السيبراني",
+    "category": "أمن المعلومات",
+    "link": "https://www.cybrary.it",
+    "description": "دورات ومصادر مجانية في الأمن السيبراني وحماية المعلومات والشبكات"
+  },
+  {
+    "id": 19,
+    "title": "إدارة المشاريع الاحترافية PMP",
+    "category": "إدارة",
+    "link": "https://www.pmi.org/learning",
+    "description": "مصادر ومعايير إدارة المشاريع الاحترافية والحصول على الشهادات المعتمدة"
+  },
+  {
+    "id": 20,
+    "title": "علم النفس التربوي والتعليمي",
+    "category": "علم النفس",
+    "link": "https://www.apa.org/ed",
+    "description": "مصادر علمية في علم النفس التربوي وطرق التعليم الحديثة والفعالة"
+  }
+]
